@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aastha Dental Paradise – Premium Dental Care, Dhaka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0e1a;
+    --navy-mid: #111827;
+    --navy-light: #1a2235;
+    --gold: #c9a96e;
+    --gold-light: #e8c989;
+    --gold-pale: rgba(201,169,110,0.15);
+    --white: #ffffff;
+    --off-white: #f5f0e8;
+    --gray: #8a8fa8;
+    --gray-light: #d1d5e0;
+    --success: #4ade80;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(201,169,110,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  .display { font-family: 'Playfair Display', serif; }
+
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; line-height: 1.1; }
+
+  .gold { color: var(--gold); }
+  .gold-light { color: var(--gold-light); }
+
+  /* ─── GOLD LINE ─── */
+  .gold-line {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .gold-line::before, .gold-line::after {
+    content: ''; flex: 0 0 40px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .gold-line::after { background: linear-gradient(90deg, var(--gold), transparent); }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 36px; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+    cursor: pointer; border: none; transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+    position: relative; overflow: hidden;
+  }
+  .btn::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.1);
+    transform: translateX(-100%) skewX(-15deg);
+    transition: transform 0.5s ease;
+  }
+  .btn:hover::after { transform: translateX(200%) skewX(-15deg); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--navy);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(201,169,110,0.3); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { position: relative; z-index: 1; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+  .section-pad { padding: 120px 0; }
+
+  /* ─── GLASS CARD ─── */
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    border-radius: 4px;
+  }
+
+  /* ──────────────────────────────────────
+     NAV
+  ────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(30px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 40px;
+    max-width: 1400px; margin: 0 auto;
+  }
+  .logo {
+    display: flex; flex-direction: column;
+    text-decoration: none; gap: 2px;
+  }
+  .logo-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; letter-spacing: 0.05em;
+    color: var(--white);
+  }
+  .logo-sub {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .logo-tooth {
+    font-size: 28px; margin-right: 10px;
+    filter: drop-shadow(0 0 8px rgba(201,169,110,0.4));
+  }
+  .logo-wrap { display: flex; align-items: center; }
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px; font-weight: 400; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gray-light);
+    text-decoration: none; transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--gold);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav-cta {
+    font-size: 11px !important; letter-spacing: 0.15em !important;
+    padding: 10px 24px; border: 1px solid var(--gold);
+    border-radius: 2px; color: var(--gold) !important;
+    transition: all 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy) !important; }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 1.5px; background: var(--white);
+    transition: all 0.3s;
+  }
+
+  /* ──────────────────────────────────────
+     HERO
+  ────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: var(--navy);
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,169,110,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 30%, rgba(30,50,100,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(201,169,110,0.04) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image:
+      linear-gradient(rgba(201,169,110,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,110,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.08);
+    animation: pulse-ring 6s ease-in-out infinite;
+  }
+  .hero-ring:nth-child(1) { width: 600px; height: 600px; right: -100px; top: 50%; transform: translateY(-50%); animation-delay: 0s; }
+  .hero-ring:nth-child(2) { width: 900px; height: 900px; right: -250px; top: 50%; transform: translateY(-50%); animation-delay: 1s; border-color: rgba(201,169,110,0.04); }
+  .hero-ring:nth-child(3) { width: 1200px; height: 1200px; right: -400px; top: 50%; transform: translateY(-50%); animation-delay: 2s; border-color: rgba(201,169,110,0.02); }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: translateY(-50%) scale(1); opacity: 1; }
+    50% { transform: translateY(-50%) scale(1.02); opacity: 0.6; }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 18px; border: 1px solid rgba(201,169,110,0.3);
+    background: rgba(201,169,110,0.07); border-radius: 2px;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 40px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); animation: blink 2s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.05;
+    margin-bottom: 28px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+  }
+  .hero-h1 em {
+    font-style: italic; color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .hero-sub {
+    font-size: 16px; line-height: 1.7; color: var(--gray-light);
+    max-width: 520px; margin-bottom: 48px;
+    animation: fadeInUp 0.8s ease 0.6s both;
+  }
+
+  .hero-btns {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.8s both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px;
+    animation: fadeInUp 0.8s ease 1s both;
+  }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 300; color: var(--gold-light);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 11px; color: var(--gray); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-top: 4px;
+  }
+  .hero-divider {
+    width: 1px; background: rgba(255,255,255,0.1);
+  }
+
+  .hero-visual {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 45%;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-card-float {
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+
+  .hero-main-visual {
+    width: 420px; height: 560px;
+    background: linear-gradient(160deg, var(--navy-light) 0%, var(--navy-mid) 100%);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 60px rgba(201,169,110,0.1);
+  }
+  .hero-main-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,0.15) 0%, transparent 60%);
+  }
+  .clinic-illustration {
+    font-size: 120px; opacity: 0.15;
+    position: absolute;
+  }
+  .hero-card-label {
+    position: absolute; bottom: 30px; left: 30px; right: 30px;
+    background: rgba(10,14,26,0.8); backdrop-filter: blur(20px);
+    border: 1px solid rgba(201,169,110,0.2);
+    padding: 20px 24px; border-radius: 4px;
+  }
+  .hero-card-label-title {
+    font-size: 13px; font-weight: 600; color: var(--white);
+    margin-bottom: 4px;
+  }
+  .hero-card-label-sub {
+    font-size: 11px; color: var(--gold); letter-spacing: 0.1em;
+  }
+
+  .floating-badge {
+    position: absolute;
+    background: rgba(10,14,26,0.9); backdrop-filter: blur(20px);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 14px 20px; border-radius: 4px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .fb-top { top: 15%; left: -60px; animation: float 5s ease-in-out 1s infinite; }
+  .fb-bottom { bottom: 20%; left: -40px; animation: float 7s ease-in-out 0.5s infinite; }
+  .fb-stars { color: var(--gold); font-size: 12px; margin-bottom: 4px; }
+  .fb-text { font-size: 11px; color: var(--white); font-weight: 500; }
+  .fb-sub { font-size: 10px; color: var(--gray); margin-top: 2px; }
+
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translateY(30px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* ──────────────────────────────────────
+     TRUST STRIP
+  ────────────────────────────────────── */
+  .trust-strip {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    background: rgba(201,169,110,0.03);
+    padding: 28px 0; overflow: hidden;
+  }
+  .trust-track {
+    display: flex; align-items: center; gap: 60px;
+    animation: slide-trust 25s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  @keyframes slide-trust {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gray); flex-shrink: 0;
+  }
+  .trust-item-icon { color: var(--gold); font-size: 14px; }
+  .trust-sep { color: rgba(201,169,110,0.3); font-size: 20px; }
+
+  /* ──────────────────────────────────────
+     REVIEWS / QUOTES
+  ────────────────────────────────────── */
+  #reviews { background: var(--navy-mid); }
+
+  .review-intro {
+    text-align: center; margin-bottom: 80px;
+  }
+  .review-intro h2 { font-size: clamp(36px, 4vw, 60px); margin-bottom: 16px; }
+  .review-intro p { color: var(--gray); font-size: 15px; max-width: 500px; margin: 0 auto; }
+
+  .review-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .review-card {
+    padding: 36px; border-radius: 4px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.4s ease;
+    position: relative;
+  }
+  .review-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 100px; line-height: 1;
+    color: rgba(201,169,110,0.12);
+    position: absolute; top: 10px; left: 20px;
+    pointer-events: none;
+  }
+  .review-card:hover {
+    border-color: rgba(201,169,110,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .review-stars { color: var(--gold); font-size: 14px; margin-bottom: 20px; }
+  .review-text {
+    font-size: 15px; line-height: 1.7; color: var(--gray-light);
+    font-style: italic; font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: 17px;
+    margin-bottom: 24px; position: relative; z-index: 1;
+  }
+  .review-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .review-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--gold-pale);
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--gold);
+  }
+  .review-name { font-size: 13px; font-weight: 500; }
+  .review-location { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+  /* ──────────────────────────────────────
+     SERVICES
+  ────────────────────────────────────── */
+  #services { background: var(--navy); }
+
+  .services-header { text-align: center; margin-bottom: 80px; }
+  .services-header h2 { font-size: clamp(36px, 4vw, 60px); margin-bottom: 16px; }
+  .services-header p { color: var(--gray); font-size: 15px; max-width: 500px; margin: 0 auto; }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .service-card {
+    padding: 48px 36px;
+    background: var(--navy-light);
+    border: 1px solid rgba(255,255,255,0.04);
+    position: relative; overflow: hidden;
+    transition: all 0.4s ease; cursor: default;
+    group: true;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover {
+    background: rgba(26,34,53,0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; font-weight: 300;
+    color: rgba(201,169,110,0.1);
+    position: absolute; top: 20px; right: 24px;
+    line-height: 1; transition: color 0.4s;
+  }
+  .service-card:hover .service-num { color: rgba(201,169,110,0.2); }
+  .service-icon {
+    font-size: 36px; margin-bottom: 24px;
+    filter: drop-shadow(0 0 12px rgba(201,169,110,0.3));
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400;
+    color: var(--white); margin-bottom: 16px;
+  }
+  .service-desc {
+    font-size: 14px; line-height: 1.7;
+    color: var(--gray); margin-bottom: 24px;
+  }
+  .service-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .service-tag {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 12px; border: 1px solid rgba(201,169,110,0.2);
+    color: var(--gold); border-radius: 2px;
+    background: rgba(201,169,110,0.05);
+  }
+
+  /* ──────────────────────────────────────
+     DOCTOR SECTION
+  ────────────────────────────────────── */
+  #doctor {
+    background: var(--navy-mid);
+    position: relative; overflow: hidden;
+  }
+  #doctor::before {
+    content: '';
+    position: absolute; left: -200px; top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .doctor-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+  }
+  .doctor-visual {
+    position: relative;
+  }
+  .doctor-frame {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(160deg, var(--navy-light) 0%, var(--navy) 100%);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    box-shadow: 30px 30px 60px rgba(0,0,0,0.4);
+  }
+  .doctor-frame::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,0.1) 0%, transparent 60%);
+  }
+  .doctor-emoji { font-size: 120px; opacity: 0.3; }
+  .doctor-frame-accent {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 80%; height: 80%;
+    border: 1px solid rgba(201,169,110,0.15);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .doctor-badge-cert {
+    position: absolute; top: -24px; right: -24px;
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--navy);
+    font-weight: 700; text-align: center; gap: 2px;
+    box-shadow: 0 10px 30px rgba(201,169,110,0.4);
+    animation: spin-slow 20s linear infinite;
+  }
+  @keyframes spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+  .doctor-info { position: relative; z-index: 1; }
+  .doctor-title {
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .doctor-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 4vw, 60px); font-weight: 300;
+    line-height: 1.1; margin-bottom: 8px;
+  }
+  .doctor-cred {
+    font-size: 13px; color: var(--gray);
+    letter-spacing: 0.05em; margin-bottom: 40px;
+  }
+  .doctor-bio {
+    font-size: 15px; line-height: 1.8; color: var(--gray-light);
+    margin-bottom: 40px;
+  }
+  .doctor-traits {
+    display: flex; flex-direction: column; gap: 16px;
+    margin-bottom: 48px;
+  }
+  .doctor-trait {
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .doctor-trait-icon {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    background: var(--gold-pale);
+  }
+  .doctor-trait-text { font-size: 14px; line-height: 1.6; color: var(--gray-light); }
+  .doctor-trait-title { font-weight: 500; color: var(--white); margin-bottom: 2px; }
+
+  .doctor-quote {
+    padding: 28px 36px;
+    border-left: 2px solid var(--gold);
+    background: rgba(201,169,110,0.04);
+    border-radius: 0 4px 4px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-style: italic;
+    color: var(--off-white); line-height: 1.5;
+  }
+  .doctor-quote cite {
+    display: block; margin-top: 12px;
+    font-size: 12px; font-style: normal;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--gold); letter-spacing: 0.1em;
+  }
+
+  /* ──────────────────────────────────────
+     HYGIENE / TECHNOLOGY
+  ────────────────────────────────────── */
+  #hygiene { background: var(--navy); }
+
+  .hygiene-header { text-align: center; margin-bottom: 80px; }
+  .hygiene-header h2 { font-size: clamp(36px, 4vw, 60px); margin-bottom: 16px; }
+
+  .hygiene-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .hygiene-card {
+    padding: 40px 28px; text-align: center;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px; position: relative; overflow: hidden;
+    transition: all 0.4s ease;
+  }
+  .hygiene-card:hover {
+    border-color: rgba(201,169,110,0.3);
+    background: rgba(201,169,110,0.04);
+    transform: translateY(-4px);
+  }
+  .hygiene-card-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,0.08) 0%, transparent 70%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .hygiene-card:hover .hygiene-card-glow { opacity: 1; }
+  .hygiene-icon-wrap {
+    width: 72px; height: 72px; margin: 0 auto 24px;
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; position: relative;
+    background: var(--gold-pale);
+  }
+  .hygiene-icon-wrap::after {
+    content: '';
+    position: absolute; inset: -4px; border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.1);
+  }
+  .hygiene-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .hygiene-card p { font-size: 13px; line-height: 1.7; color: var(--gray); }
+
+  /* ──────────────────────────────────────
+     BEFORE / AFTER
+  ────────────────────────────────────── */
+  #smiles {
+    background: var(--navy-mid);
+    text-align: center;
+  }
+  .smiles-header { margin-bottom: 60px; }
+  .smiles-header h2 { font-size: clamp(36px, 4vw, 60px); margin-bottom: 16px; }
+
+  .smiles-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .smile-card {
+    border-radius: 4px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+  .smile-visual {
+    display: grid; grid-template-columns: 1fr 1fr;
+    height: 200px;
+  }
+  .smile-before, .smile-after {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px; font-size: 40px;
+    padding: 20px;
+  }
+  .smile-before {
+    background: rgba(255,255,255,0.02);
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .smile-after { background: rgba(201,169,110,0.06); }
+  .smile-label {
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray); font-family: 'DM Sans', sans-serif;
+  }
+  .smile-divider {
+    position: absolute; top: 0; bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 32px; height: 32px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: 50%; transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--navy); font-weight: 700;
+    z-index: 2; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .smile-info { padding: 20px 24px; text-align: left; }
+  .smile-treatment {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; margin-bottom: 6px;
+  }
+  .smile-detail { font-size: 12px; color: var(--gray); }
+
+  /* ──────────────────────────────────────
+     TESTIMONIALS CAROUSEL
+  ────────────────────────────────────── */
+  #testimonials { background: var(--navy); overflow: hidden; }
+
+  .test-header { text-align: center; margin-bottom: 60px; }
+  .test-header h2 { font-size: clamp(36px, 4vw, 60px); margin-bottom: 16px; }
+
+  .carousel-wrap {
+    position: relative; overflow: hidden;
+  }
+  .carousel-track {
+    display: flex; gap: 24px;
+    transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+    will-change: transform;
+  }
+  .test-card {
+    flex: 0 0 calc(33.333% - 16px);
+    padding: 40px; border-radius: 4px;
+    background: var(--navy-light);
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .test-card.active { border-color: rgba(201,169,110,0.3); }
+  .test-card-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 50% -20%, rgba(201,169,110,0.06) 0%, transparent 70%);
+  }
+  .test-stars { color: var(--gold); font-size: 14px; margin-bottom: 24px; }
+  .test-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px; font-style: italic; font-weight: 300;
+    line-height: 1.6; color: var(--off-white);
+    margin-bottom: 28px; position: relative; z-index: 1;
+  }
+  .test-person {
+    display: flex; align-items: center; gap: 14px;
+    position: relative; z-index: 1;
+  }
+  .test-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--gold-pale);
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--gold);
+  }
+  .test-name { font-size: 14px; font-weight: 500; }
+  .test-treat { font-size: 11px; color: var(--gold); margin-top: 2px; letter-spacing: 0.05em; }
+
+  .carousel-dots {
+    display: flex; justify-content: center; gap: 8px; margin-top: 48px;
+  }
+  .carousel-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); cursor: pointer;
+    transition: all 0.3s;
+  }
+  .carousel-dot.active { background: var(--gold); width: 28px; border-radius: 4px; }
+
+  .carousel-arrows {
+    display: flex; justify-content: center; gap: 16px; margin-top: 24px;
+  }
+  .carousel-btn {
+    width: 48px; height: 48px;
+    border: 1px solid rgba(201,169,110,0.3);
+    background: transparent; color: var(--gold);
+    border-radius: 2px; cursor: pointer;
+    font-size: 18px; display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .carousel-btn:hover { background: var(--gold); color: var(--navy); }
+
+  /* ──────────────────────────────────────
+     WHY CHOOSE
+  ────────────────────────────────────── */
+  #why { background: var(--navy-mid); }
+
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .why-text h2 { font-size: clamp(36px, 4vw, 56px); margin-bottom: 20px; }
+  .why-text p { font-size: 15px; line-height: 1.8; color: var(--gray-light); margin-bottom: 40px; }
+
+  .why-list { display: flex; flex-direction: column; gap: 20px; }
+  .why-item {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 20px; border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: all 0.3s;
+  }
+  .why-item:hover {
+    border-color: rgba(201,169,110,0.2);
+    background: rgba(201,169,110,0.03);
+  }
+  .why-check {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--navy); font-weight: 700; margin-top: 2px;
+  }
+  .why-item-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .why-item-desc { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  .why-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .why-metric {
+    padding: 32px 24px; text-align: center;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+  .why-metric:hover { border-color: rgba(201,169,110,0.2); }
+  .why-metric:first-child {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(201,169,110,0.08), rgba(201,169,110,0.03));
+    border-color: rgba(201,169,110,0.2);
+  }
+  .why-metric-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300;
+    color: var(--gold-light); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .why-metric-label { font-size: 12px; color: var(--gray); letter-spacing: 0.08em; }
+
+  /* ──────────────────────────────────────
+     CTA SECTION
+  ────────────────────────────────────── */
+  #cta {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,169,110,0.07) 0%, transparent 70%);
+  }
+  .cta-inner {
+    text-align: center; position: relative; z-index: 1;
+    max-width: 700px; margin: 0 auto;
+  }
+  .cta-inner h2 {
+    font-size: clamp(40px, 5vw, 72px); margin-bottom: 20px;
+  }
+  .cta-inner p {
+    font-size: 16px; color: var(--gray-light); line-height: 1.7;
+    margin-bottom: 48px;
+  }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .cta-badges {
+    display: flex; justify-content: center; gap: 40px;
+    margin-top: 60px; flex-wrap: wrap;
+  }
+  .cta-badge {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: var(--gray);
+  }
+  .cta-badge-icon { font-size: 20px; }
+
+  /* ──────────────────────────────────────
+     CONTACT / FOOTER
+  ────────────────────────────────────── */
+  #contact {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .contact-info h2 { font-size: 42px; margin-bottom: 16px; }
+  .contact-info p { color: var(--gray); font-size: 15px; line-height: 1.7; margin-bottom: 40px; }
+
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px; border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 4px; transition: border-color 0.3s;
+  }
+  .contact-item:hover { border-color: rgba(201,169,110,0.2); }
+  .contact-item-icon {
+    font-size: 24px; flex-shrink: 0; margin-top: 2px;
+  }
+  .contact-item-title { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .contact-item-val { font-size: 14px; color: var(--gray-light); }
+
+  .contact-form-wrap {
+    padding: 48px; background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06); border-radius: 4px;
+  }
+  .contact-form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; margin-bottom: 32px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gray);
+    margin-bottom: 8px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px; padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    color: var(--white); outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: rgba(201,169,110,0.4);
+  }
+  .form-group select option { background: var(--navy); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit { width: 100%; margin-top: 8px; justify-content: center; }
+
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 40px 0;
+  }
+  .footer-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-copy { font-size: 12px; color: var(--gray); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    font-size: 12px; color: var(--gray);
+    text-decoration: none; letter-spacing: 0.08em;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ──────────────────────────────────────
+     STICKY ACTIONS
+  ────────────────────────────────────── */
+  .sticky-actions {
+    position: fixed; bottom: 32px; right: 32px;
+    display: flex; flex-direction: column; gap: 12px; z-index: 99;
+  }
+  .sticky-btn {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; cursor: pointer; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    transition: all 0.3s; position: relative;
+  }
+  .sticky-btn:hover { transform: scale(1.1); }
+  .sticky-book {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy); font-size: 22px; font-weight: 700;
+    font-family: 'DM Sans', sans-serif; letter-spacing: 0;
+    box-shadow: 0 8px 24px rgba(201,169,110,0.4);
+  }
+  .sticky-wa {
+    background: #25D366; color: white;
+  }
+  .sticky-tooltip {
+    position: absolute; right: calc(100% + 12px); top: 50%;
+    transform: translateY(-50%);
+    background: rgba(10,14,26,0.95); color: var(--white);
+    font-size: 12px; white-space: nowrap; padding: 8px 14px;
+    border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);
+    pointer-events: none; opacity: 0; transition: opacity 0.3s;
+  }
+  .sticky-btn:hover .sticky-tooltip { opacity: 1; }
+
+  /* ──────────────────────────────────────
+     SCROLL REVEAL
+  ────────────────────────────────────── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ──────────────────────────────────────
+     MOBILE
+  ────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .container { padding: 0 24px; }
+    .section-pad { padding: 80px 0; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-visual { display: none; }
+    .hero-content { max-width: 100%; }
+    .hero-stats { gap: 32px; }
+    .review-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .doctor-grid { grid-template-columns: 1fr; gap: 60px; }
+    .hygiene-grid { grid-template-columns: 1fr 1fr; }
+    .smiles-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; gap: 60px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 60px; }
+    .form-row { grid-template-columns: 1fr; }
+    .test-card { flex: 0 0 calc(80% - 16px); }
+    .carousel-track { padding-bottom: 8px; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .sticky-actions { bottom: 20px; right: 20px; }
+    .doctor-badge-cert { display: none; }
+    .why-visual { grid-template-columns: 1fr; }
+    .why-metric:first-child { grid-column: unset; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-h1 { font-size: 38px; }
+    .hero-btns { flex-direction: column; }
+    .btn { text-align: center; justify-content: center; }
+    .hygiene-grid { grid-template-columns: 1fr; }
+    .nav-inner { padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-wrap">
+        <span class="logo-tooth">🦷</span>
+        <div>
+          <div class="logo-main">Aastha Dental Paradise</div>
+          <div class="logo-sub">Premium Dental Care · Dhaka</div>
+        </div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#doctor">Our Doctor</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+
+  <div class="container" style="position:relative;z-index:2;display:flex;align-items:center;min-height:100vh;padding-top:100px;padding-bottom:80px;">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Dhaka's Premier Dental Clinic
+      </div>
+
+      <h1 class="hero-h1">
+        Pain-Free,<br>
+        <em>Premium Dental</em><br>
+        Care You Can Trust
+      </h1>
+
+      <p class="hero-sub">
+        Experience gentle, modern dentistry with expert care, advanced technology, and a clinic that feels as clean and comfortable as it looks.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">
+          📅 Book Appointment
+        </a>
+        <a href="#services" class="btn btn-secondary">
+          View Treatments →
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Happy Patients</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div>
+          <div class="hero-stat-num">5.0</div>
+          <div class="hero-stat-label">Google Rating</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div>
+          <div class="hero-stat-num">100%</div>
+          <div class="hero-stat-label">Pain-Free Procedures</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual Panel -->
+    <div class="hero-visual">
+      <div class="hero-card-float">
+        <div class="hero-main-visual">
+          <span class="clinic-illustration">🏥</span>
+          <div class="hero-card-label">
+            <div class="hero-card-label-title">Dr. Asif — Lead Dental Expert</div>
+            <div class="hero-card-label-sub">✦ Modern Equipment &nbsp;·&nbsp; Gentle Care</div>
+          </div>
+        </div>
+        <div class="hero-frame-accent" style="position:absolute;bottom:-20px;left:-20px;width:80%;height:80%;border:1px solid rgba(201,169,110,0.12);border-radius:4px;pointer-events:none;"></div>
+
+        <div class="floating-badge fb-top">
+          <div class="fb-stars">⭐⭐⭐⭐⭐</div>
+          <div class="fb-text">Painless Root Canal</div>
+          <div class="fb-sub">Verified Patient Review</div>
+        </div>
+
+        <div class="floating-badge fb-bottom">
+          <div class="fb-text">🛡️ Same-Day Consultation</div>
+          <div class="fb-sub">Available Today</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TRUST STRIP ─── -->
+<div class="trust-strip">
+  <div class="trust-track" id="trust-track">
+    <span class="trust-item"><span class="trust-item-icon">⭐</span> Trusted by Patients Across Dhaka</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">🛡️</span> Sterilized Equipment</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">💎</span> Premium Modern Technology</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">🦷</span> Pain-Free Procedures</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">📅</span> Same-Day Consultation Available</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">💬</span> Transparent Communication</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">🏆</span> Comfort-First Approach</span>
+    <span class="trust-sep">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="trust-item"><span class="trust-item-icon">⭐</span> Trusted by Patients Across Dhaka</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">🛡️</span> Sterilized Equipment</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">💎</span> Premium Modern Technology</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">🦷</span> Pain-Free Procedures</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">📅</span> Same-Day Consultation Available</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">💬</span> Transparent Communication</span>
+    <span class="trust-sep">✦</span>
+    <span class="trust-item"><span class="trust-item-icon">🏆</span> Comfort-First Approach</span>
+    <span class="trust-sep">✦</span>
+  </div>
+</div>
+
+<!-- ─── REVIEWS ─── -->
+<section id="reviews" class="section-pad">
+  <div class="container">
+    <div class="review-intro reveal">
+      <div class="gold-line" style="justify-content:center;">What Patients Say</div>
+      <h2>Words That Define <em class="gold">Our Care</em></h2>
+      <p>Real experiences from real patients who trusted us with their smiles.</p>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Friendly, respectful, and makes you feel comfortable instantly. I was nervous but left smiling."</p>
+        <div class="review-author">
+          <div class="review-avatar">R</div>
+          <div>
+            <div class="review-name">Riya Ahmed</div>
+            <div class="review-location">Dhaka, Bangladesh</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Impeccably clean and hygienic environment. The clinic is modern and spotless — exactly what you want."</p>
+        <div class="review-author">
+          <div class="review-avatar">N</div>
+          <div>
+            <div class="review-name">Nafisa Hossain</div>
+            <div class="review-location">Dhaka, Bangladesh</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-3">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Explains every step clearly before treatment. I always knew what was happening — complete trust."</p>
+        <div class="review-author">
+          <div class="review-avatar">S</div>
+          <div>
+            <div class="review-name">Samin Chowdhury</div>
+            <div class="review-location">Dhaka, Bangladesh</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Smooth and absolutely painless root canal treatment! I couldn't believe how easy it was."</p>
+        <div class="review-author">
+          <div class="review-avatar">K</div>
+          <div>
+            <div class="review-name">Karim Talukdar</div>
+            <div class="review-location">Dhaka, Bangladesh</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Professional, gentle, and highly skilled doctor. Dr. Asif is truly exceptional at what he does."</p>
+        <div class="review-author">
+          <div class="review-avatar">F</div>
+          <div>
+            <div class="review-name">Farhan Islam</div>
+            <div class="review-location">Dhaka, Bangladesh</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-3">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Modern equipment ensuring high-quality treatment. You can feel the difference with advanced technology."</p>
+        <div class="review-author">
+          <div class="review-avatar">T</div>
+          <div>
+            <div class="review-name">Tania Begum</div>
+            <div class="review-location">Dhaka, Bangladesh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services" class="section-pad">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="gold-line" style="justify-content:center;">Expert Treatments</div>
+      <h2>Comprehensive <em class="gold">Dental Services</em></h2>
+      <p>Every treatment delivered with precision, gentleness, and the finest technology.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">01</div>
+        <div class="service-icon">🦷</div>
+        <div class="service-name">Root Canal Treatment</div>
+        <p class="service-desc">Our most requested procedure — completely reimagined. Using advanced anesthesia and precision instruments, we make root canals smooth, comfortable, and stress-free.</p>
+        <div class="service-tags">
+          <span class="service-tag">Painless</span>
+          <span class="service-tag">1-2 Sessions</span>
+          <span class="service-tag">Advanced Tech</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">02</div>
+        <div class="service-icon">✨</div>
+        <div class="service-name">Teeth Scaling & Cleaning</div>
+        <p class="service-desc">Professional deep cleaning that removes plaque, tartar, and stains — leaving your teeth feeling fresh, smooth, and brilliantly clean. Gentle procedure, remarkable results.</p>
+        <div class="service-tags">
+          <span class="service-tag">Gentle</span>
+          <span class="service-tag">30–45 min</span>
+          <span class="service-tag">Ultrasonic</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-num">03</div>
+        <div class="service-icon">🌟</div>
+        <div class="service-name">Gap Treatment</div>
+        <p class="service-desc">Close unwanted gaps between your teeth with modern bonding, veneers, or orthodontic solutions. Tailored to your smile goals with precision craftsmanship.</p>
+        <div class="service-tags">
+          <span class="service-tag">Custom</span>
+          <span class="service-tag">Minimal Invasive</span>
+          <span class="service-tag">Natural Look</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">04</div>
+        <div class="service-icon">💎</div>
+        <div class="service-name">Cosmetic Dentistry</div>
+        <p class="service-desc">Transform your smile with veneers, whitening, bonding, and smile makeovers. We blend artistry with dentistry to craft smiles that radiate confidence.</p>
+        <div class="service-tags">
+          <span class="service-tag">Smile Design</span>
+          <span class="service-tag">Veneers</span>
+          <span class="service-tag">Whitening</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">05</div>
+        <div class="service-icon">🏥</div>
+        <div class="service-name">General Dental Care</div>
+        <p class="service-desc">From routine check-ups to fillings and extractions — comprehensive everyday dental care delivered with the same premium standard and gentle touch.</p>
+        <div class="service-tags">
+          <span class="service-tag">Check-Ups</span>
+          <span class="service-tag">Fillings</span>
+          <span class="service-tag">Extractions</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-3" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg, rgba(201,169,110,0.08), rgba(201,169,110,0.03));border-color:rgba(201,169,110,0.2);">
+        <div style="font-size:48px;margin-bottom:20px;">📅</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;margin-bottom:16px;color:var(--white);">Same-Day<br>Consultation</h3>
+        <p style="color:var(--gray);font-size:14px;margin-bottom:28px;">Not sure what you need? Book a quick consultation and we'll guide you.</p>
+        <a href="#contact" class="btn btn-primary" style="font-size:12px;padding:14px 28px;">Book Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DOCTOR ─── -->
+<section id="doctor" class="section-pad">
+  <div class="container">
+    <div class="doctor-grid">
+      <div class="doctor-visual reveal">
+        <div class="doctor-frame">
+          <span class="doctor-emoji">👨‍⚕️</span>
+          <div class="hero-card-label" style="position:absolute;bottom:30px;left:30px;right:30px;">
+            <div class="hero-card-label-title">Dr. Asif</div>
+            <div class="hero-card-label-sub">Lead Dental Surgeon · Aastha Dental Paradise</div>
+          </div>
+        </div>
+        <div class="doctor-badge-cert">
+          <span style="font-size:18px;">✦</span>
+          <span>Certified</span>
+          <span>Expert</span>
+        </div>
+      </div>
+
+      <div class="doctor-info reveal reveal-delay-2">
+        <div class="gold-line">Meet Your Doctor</div>
+        <div class="doctor-title">Lead Dental Surgeon</div>
+        <h2 class="doctor-name">Dr. Asif</h2>
+        <p class="doctor-cred">BDS · Advanced Dental Practitioner · Dhaka</p>
+        <p class="doctor-bio">Dr. Asif brings a rare combination of clinical precision and genuine human warmth to every patient interaction. Known for his calm demeanor and exceptional skill, he has earned the trust of hundreds of patients across Dhaka — particularly those who previously feared dental treatment.</p>
+
+        <div class="doctor-traits">
+          <div class="doctor-trait">
+            <div class="doctor-trait-icon">💬</div>
+            <div class="doctor-trait-text">
+              <div class="doctor-trait-title">Clear Communication</div>
+              Explains every step of treatment before proceeding — no surprises, only trust.
+            </div>
+          </div>
+          <div class="doctor-trait">
+            <div class="doctor-trait-icon">🎯</div>
+            <div class="doctor-trait-text">
+              <div class="doctor-trait-title">Detail-Oriented Precision</div>
+              Highly professional and meticulous in every procedure, from routine to complex.
+            </div>
+          </div>
+          <div class="doctor-trait">
+            <div class="doctor-trait-icon">❤️</div>
+            <div class="doctor-trait-text">
+              <div class="doctor-trait-title">Patient-Focused Care</div>
+              Comfort and safety always come first — especially for anxious or nervous patients.
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="doctor-quote">
+          "Your comfort is not just a priority — it's the foundation of every treatment I provide."
+          <cite>— Dr. Asif, Aastha Dental Paradise</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HYGIENE & TECHNOLOGY ─── -->
+<section id="hygiene" class="section-pad">
+  <div class="container">
+    <div class="hygiene-header reveal">
+      <div class="gold-line" style="justify-content:center;">Standards of Excellence</div>
+      <h2>Hygiene & <em class="gold">Technology</em></h2>
+      <p style="color:var(--gray);font-size:15px;max-width:500px;margin:0 auto;">A clinic environment that matches the world's highest safety and hygiene benchmarks.</p>
+    </div>
+
+    <div class="hygiene-grid">
+      <div class="hygiene-card reveal reveal-delay-1">
+        <div class="hygiene-card-glow"></div>
+        <div class="hygiene-icon-wrap">🧼</div>
+        <h3>Strict Sterilization</h3>
+        <p>All instruments are fully sterilized using autoclave technology before every procedure. Zero compromise on safety.</p>
+      </div>
+      <div class="hygiene-card reveal reveal-delay-2">
+        <div class="hygiene-card-glow"></div>
+        <div class="hygiene-icon-wrap">⚙️</div>
+        <h3>Modern Equipment</h3>
+        <p>Advanced dental technology ensures precise, comfortable, and efficient treatments with minimal discomfort.</p>
+      </div>
+      <div class="hygiene-card reveal reveal-delay-3">
+        <div class="hygiene-card-glow"></div>
+        <div class="hygiene-icon-wrap">🏥</div>
+        <h3>Clinical Cleanliness</h3>
+        <p>A spotlessly clean, organized, and sanitized environment maintained to the highest clinical standards.</p>
+      </div>
+      <div class="hygiene-card reveal reveal-delay-4">
+        <div class="hygiene-card-glow"></div>
+        <div class="hygiene-icon-wrap">🛡️</div>
+        <h3>Safety Protocols</h3>
+        <p>Strict infection control protocols, disposable materials, and protective measures for every patient visit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BEFORE / AFTER ─── -->
+<section id="smiles" class="section-pad">
+  <div class="container">
+    <div class="smiles-header reveal">
+      <div class="gold-line" style="justify-content:center;">Smile Transformations</div>
+      <h2>Real Results, <em class="gold">Real Smiles</em></h2>
+      <p style="color:var(--gray);font-size:15px;max-width:480px;margin:12px auto 0;">Before and after comparisons from our actual patient treatments.</p>
+    </div>
+
+    <div class="smiles-grid">
+      <div class="smile-card reveal reveal-delay-1">
+        <div class="smile-visual">
+          <div class="smile-before">
+            <span>😬</span>
+            <span class="smile-label">Before</span>
+          </div>
+          <div class="smile-after">
+            <span>😁</span>
+            <span class="smile-label">After</span>
+          </div>
+          <div class="smile-divider">↔</div>
+        </div>
+        <div class="smile-info">
+          <div class="smile-treatment">Root Canal + Crown</div>
+          <div class="smile-detail">Completely pain-free — smooth procedure in 2 visits</div>
+        </div>
+      </div>
+      <div class="smile-card reveal reveal-delay-2">
+        <div class="smile-visual">
+          <div class="smile-before">
+            <span>😶</span>
+            <span class="smile-label">Before</span>
+          </div>
+          <div class="smile-after">
+            <span>😊</span>
+            <span class="smile-label">After</span>
+          </div>
+          <div class="smile-divider">↔</div>
+        </div>
+        <div class="smile-info">
+          <div class="smile-treatment">Teeth Whitening & Scaling</div>
+          <div class="smile-detail">Visibly brighter, cleaner smile after a single session</div>
+        </div>
+      </div>
+      <div class="smile-card reveal reveal-delay-3">
+        <div class="smile-visual">
+          <div class="smile-before">
+            <span>🫤</span>
+            <span class="smile-label">Before</span>
+          </div>
+          <div class="smile-after">
+            <span>😀</span>
+            <span class="smile-label">After</span>
+          </div>
+          <div class="smile-divider">↔</div>
+        </div>
+        <div class="smile-info">
+          <div class="smile-treatment">Gap Treatment with Bonding</div>
+          <div class="smile-detail">Natural-looking gap closure with minimal intervention</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS CAROUSEL ─── -->
+<section id="testimonials" class="section-pad">
+  <div class="container">
+    <div class="test-header reveal">
+      <div class="gold-line" style="justify-content:center;">Patient Stories</div>
+      <h2>Experiences That <em class="gold">Speak for Themselves</em></h2>
+    </div>
+
+    <div class="carousel-wrap reveal">
+      <div class="carousel-track" id="carousel">
+        <div class="test-card active">
+          <div class="test-card-glow"></div>
+          <div class="test-stars">⭐⭐⭐⭐⭐</div>
+          <p class="test-text">"I felt completely comfortable throughout — everything was explained clearly before each step. Best dental experience I've ever had in Dhaka."</p>
+          <div class="test-person">
+            <div class="test-avatar">A</div>
+            <div>
+              <div class="test-name">Arif Hasan</div>
+              <div class="test-treat">Root Canal Treatment</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-card-glow"></div>
+          <div class="test-stars">⭐⭐⭐⭐⭐</div>
+          <p class="test-text">"The clinic is super clean and modern — the moment I walked in I felt at ease. Dr. Asif is genuinely kind and professional."</p>
+          <div class="test-person">
+            <div class="test-avatar">M</div>
+            <div>
+              <div class="test-name">Mahira Sultana</div>
+              <div class="test-treat">Teeth Scaling</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-card-glow"></div>
+          <div class="test-stars">⭐⭐⭐⭐⭐</div>
+          <p class="test-text">"My root canal was smooth and completely painless! I was terrified beforehand but Dr. Asif made it feel effortless."</p>
+          <div class="test-person">
+            <div class="test-avatar">Z</div>
+            <div>
+              <div class="test-name">Zahir Uddin</div>
+              <div class="test-treat">Root Canal Treatment</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-card-glow"></div>
+          <div class="test-stars">⭐⭐⭐⭐⭐</div>
+          <p class="test-text">"I came in anxious and left feeling great. The staff is warm, the doctor is skilled, and the whole experience was genuinely comfortable."</p>
+          <div class="test-person">
+            <div class="test-avatar">P</div>
+            <div>
+              <div class="test-name">Priya Das</div>
+              <div class="test-treat">General Check-Up</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-card-glow"></div>
+          <div class="test-stars">⭐⭐⭐⭐⭐</div>
+          <p class="test-text">"Highly recommend Aastha Dental Paradise to anyone in Dhaka. Modern, hygienic, professional, and the results are exceptional."</p>
+          <div class="test-person">
+            <div class="test-avatar">B</div>
+            <div>
+              <div class="test-name">Bashir Khan</div>
+              <div class="test-treat">Cosmetic Dentistry</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-dots" id="dots">
+      <div class="carousel-dot active" onclick="goTo(0)"></div>
+      <div class="carousel-dot" onclick="goTo(1)"></div>
+      <div class="carousel-dot" onclick="goTo(2)"></div>
+    </div>
+    <div class="carousel-arrows">
+      <button class="carousel-btn" onclick="prevSlide()">←</button>
+      <button class="carousel-btn" onclick="nextSlide()">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY CHOOSE ─── -->
+<section id="why" class="section-pad">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-text reveal">
+        <div class="gold-line">Why Choose Us</div>
+        <h2>A Dental Experience <em class="gold">Unlike Any Other</em></h2>
+        <p>We've reimagined what going to the dentist feels like. At Aastha Dental Paradise, every detail — from the moment you book to the moment you leave — is designed around your comfort and confidence.</p>
+
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <div class="why-item-title">Comfort-First Treatment Philosophy</div>
+              <div class="why-item-desc">Every procedure is performed with your comfort as the top priority — we go slow, explain clearly, and never rush.</div>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <div class="why-item-title">Transparent Communication</div>
+              <div class="why-item-desc">No hidden steps, no surprises. Dr. Asif walks you through every stage of treatment so you always feel in control.</div>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <div class="why-item-title">Advanced Technology</div>
+              <div class="why-item-desc">Modern dental equipment means more precise, faster, and more comfortable treatments every time.</div>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <div class="why-item-title">Trusted by Local Patients</div>
+              <div class="why-item-desc">Hundreds of satisfied patients across Dhaka have experienced the Aastha difference.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual reveal reveal-delay-2">
+        <div class="why-metric">
+          <div class="why-metric-num">⭐ 5.0</div>
+          <div class="why-metric-label">Perfect Patient Rating</div>
+        </div>
+        <div class="why-metric">
+          <div class="why-metric-num">500+</div>
+          <div class="why-metric-label">Happy Patients</div>
+        </div>
+        <div class="why-metric">
+          <div class="why-metric-num">100%</div>
+          <div class="why-metric-label">Pain-Free Procedures</div>
+        </div>
+        <div class="why-metric">
+          <div class="why-metric-num">0</div>
+          <div class="why-metric-label">Compromises on Hygiene</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section id="cta" class="section-pad">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="gold-line" style="justify-content:center;">Ready to Begin?</div>
+      <h2>Book Your <em class="gold">Appointment</em> Today</h2>
+      <p>Experience stress-free, premium dental care in the heart of Dhaka. Same-day consultations available — we're ready for you.</p>
+      <div class="cta-btns">
+        <a href="#contact" class="btn btn-primary" style="font-size:14px;padding:18px 44px;">📅 Book Appointment</a>
+        <a href="https://wa.me/8801XXXXXXXXX" class="btn btn-secondary" style="font-size:14px;padding:18px 44px;">💬 WhatsApp Us</a>
+      </div>
+
+      <div class="cta-badges">
+        <div class="cta-badge">
+          <span class="cta-badge-icon">📅</span>
+          Same-Day Consultation
+        </div>
+        <div class="cta-badge">
+          <span class="cta-badge-icon">🛡️</span>
+          Strict Hygiene Protocols
+        </div>
+        <div class="cta-badge">
+          <span class="cta-badge-icon">💎</span>
+          Premium Technology
+        </div>
+        <div class="cta-badge">
+          <span class="cta-badge-icon">❤️</span>
+          Comfort-First Care
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="gold-line">Get in Touch</div>
+        <h2>Visit <em class="gold">Aastha Dental</em> Paradise</h2>
+        <p>Our team is ready to welcome you. Book your appointment, ask questions, or simply come in — we're here to help.</p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-title">Location</div>
+              <div class="contact-item-val">Dhaka, Bangladesh<br><span style="font-size:12px;color:var(--gray);">Full address provided upon booking</span></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="contact-item-title">Phone & WhatsApp</div>
+              <div class="contact-item-val">+880 1X-XXXX-XXXX</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div>
+              <div class="contact-item-title">Clinic Hours</div>
+              <div class="contact-item-val">Saturday – Thursday: 10am – 8pm<br>Friday: 3pm – 8pm</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">⚡</div>
+            <div>
+              <div class="contact-item-title">Same-Day Slots</div>
+              <div class="contact-item-val">Available daily — call or WhatsApp to confirm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal reveal-delay-2">
+        <h3 class="contact-form-title">Book an <em class="gold">Appointment</em></h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+880 1X-XXXX-XXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Treatment Required</label>
+          <select>
+            <option value="">Select a treatment...</option>
+            <option>Root Canal Treatment</option>
+            <option>Teeth Scaling & Cleaning</option>
+            <option>Gap Treatment</option>
+            <option>Cosmetic Dentistry</option>
+            <option>General Check-Up</option>
+            <option>Not Sure — Need Consultation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea placeholder="Any concerns, questions, or special requests..."></textarea>
+        </div>
+        <button class="btn btn-primary form-submit" onclick="submitForm()">
+          📅 Confirm Appointment Request
+        </button>
+        <p style="font-size:11px;color:var(--gray);text-align:center;margin-top:16px;line-height:1.6;">We'll confirm your appointment within 2 hours via call or WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="logo-wrap" style="margin-bottom:8px;">
+          <span style="font-size:22px;margin-right:8px;">🦷</span>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--white);">Aastha Dental Paradise</div>
+            <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;">Premium Dental Care · Dhaka</div>
+          </div>
+        </div>
+        <div class="footer-copy">© 2025 Aastha Dental Paradise. All rights reserved.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#doctor">Doctor</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── STICKY ACTIONS ─── -->
+<div class="sticky-actions">
+  <a href="#contact" class="sticky-btn sticky-book" style="font-size:13px;letter-spacing:0;font-weight:600;border-radius:50%;">📅
+    <div class="sticky-tooltip">Book Appointment</div>
+  </a>
+  <a href="https://wa.me/8801XXXXXXXXX" class="sticky-btn sticky-wa" target="_blank">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <div class="sticky-tooltip">WhatsApp Us</div>
+  </a>
+</div>
+
+<!-- ─── SCRIPTS ─── -->
+<script>
+  // NAV scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Carousel
+  let currentSlide = 0;
+  const totalSlides = 3;
+  function updateCarousel() {
+    const track = document.getElementById('carousel');
+    const card = track.querySelector('.test-card');
+    const cardWidth = card.offsetWidth + 24;
+    track.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+    document.querySelectorAll('.carousel-dot').forEach((d,i) => d.classList.toggle('active', i === currentSlide));
+    document.querySelectorAll('.test-card').forEach((c,i) => c.classList.toggle('active', i === currentSlide));
+  }
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateCarousel();
+  }
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    updateCarousel();
+  }
+  function goTo(i) { currentSlide = i; updateCarousel(); }
+  setInterval(nextSlide, 4500);
+
+  // Hamburger
+  function toggleMenu() {
+    const nav = document.querySelector('.nav-links');
+    if(nav.style.display === 'flex') {
+      nav.style.display = 'none';
+    } else {
+      nav.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(10,14,26,0.98);padding:32px 40px;gap:24px;border-bottom:1px solid rgba(201,169,110,0.2);backdrop-filter:blur(20px);';
+    }
+  }
+
+  // Form submit
+  function submitForm() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Request Sent! We\'ll confirm shortly.';
+    btn.style.background = 'linear-gradient(135deg, #4ade80, #22c55e)';
+    btn.disabled = true;
+  }
+
+  // Smooth anchor scrolling with offset
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if(target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
